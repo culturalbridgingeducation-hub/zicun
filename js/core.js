@@ -39,6 +39,8 @@ export function icon(name) {
     trowel: '<path d="M5 19l4.5-4.5"/><path d="M9 11l4 4 7-7-1-4-4-1z"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
     play: '<path d="M7 4.5v15l12-7.5z"/>',
+    undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+    erase: '<path d="M8.5 20H20"/><path d="M4.6 15.4l9.8-9.8a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H7.2z"/><path d="M9 11l5 5"/>',
     museum: '<path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>',
   };
   const svg = document.createElementNS(NS, 'svg');
@@ -289,9 +291,12 @@ export function say(text) {
   if (C.audio.has(id)) {
     return new Promise((resolve) => {
       speaking = resolve;
-      voiceEl.onended = voiceEl.onerror = () => { speaking = null; resolve(); };
+      const done = () => { clearTimeout(cap); if (speaking === resolve) speaking = null; resolve(); };
+      // a device that cannot play the file, or never reports the end, must not hold the story up
+      const cap = setTimeout(done, 4000 + clean.length * 450);
+      voiceEl.onended = voiceEl.onerror = done;
       voiceEl.src = `data/audio/${id}.m4a`;
-      voiceEl.play().catch(() => resolve());
+      voiceEl.play().catch(done);
     });
   }
   if (!window.speechSynthesis) return Promise.resolve();

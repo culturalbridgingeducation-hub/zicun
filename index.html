@@ -18,8 +18,50 @@
 </head>
 <body data-mode="day" data-pinyin="new" data-en="0">
 <header id="bar" hidden></header>
-<main id="app"><p class="center muted" style="margin-top:30vh">字村 ……</p></main>
+<main id="app"><p class="center muted starting" style="margin-top:30vh">字村 ……</p></main>
 <div id="pop" hidden role="status"></div>
+<script>
+// Safety net, kept as a plain script so it runs even if the app's own code cannot: if the first screen has not
+// appeared after 8 seconds, or the app reports a failure, show what went wrong and ways past it.
+(function () {
+  var errs = [];
+  window.addEventListener('error', function (e) {
+    var t = e.target && e.target !== window && (e.target.src || e.target.href);
+    errs.push(t ? 'Could not load ' + String(t).split('/').slice(-2).join('/') : (e.message || 'error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : ''));
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) { errs.push('Problem: ' + (e.reason && (e.reason.message || e.reason))); });
+  var shown = false;
+  window.zicunTrouble = function (err) {
+    if (shown) return; shown = true;
+    if (err) errs.push(String(err.message || err));
+    var app = document.getElementById('app');
+    var info = errs.slice(-6).join('\n') || (window.zicunStarted ? 'The app started but did not draw its first screen.' : 'The app\'s code did not start in this browser.');
+    var details = info + '\n\nBrowser: ' + navigator.userAgent + '\nPage: ' + location.href;
+    app.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'card';
+    box.style.cssText = 'max-width:36rem;margin:12vh auto 0;padding:1.4rem;font-family:system-ui,sans-serif;line-height:1.5';
+    box.innerHTML = '<h2 style="font-family:system-ui,sans-serif;margin-top:0">字村 did not start</h2>' +
+      '<p>Something on this computer stopped the app from opening. Try these in order:</p>' +
+      '<ol><li><b>Try again</b> below (it reloads the newest version).</li>' +
+      '<li>Open the link in an InPrivate window (Ctrl + Shift + N). That turns off browser add-ons.</li>' +
+      '<li>Try Google Chrome on this computer.</li>' +
+      '<li><b>Start fresh</b> clears 字村 saved in this browser only (progress here is lost; save a backup first if you can).</li></ol>' +
+      '<p style="margin-bottom:.3rem">What went wrong (send this to whoever set up the app):</p>' +
+      '<pre style="white-space:pre-wrap;font-size:.8rem;background:rgba(0,0,0,.06);padding:.7rem;border-radius:.5rem;max-height:12rem;overflow:auto"></pre>';
+    box.querySelector('pre').textContent = details;
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem';
+    function btn(label, fn) { var b = document.createElement('button'); b.textContent = label; b.style.cssText = 'font:inherit;padding:.6rem 1.1rem;border-radius:1.2rem;border:1px solid #888;background:#fff;cursor:pointer'; b.onclick = fn; row.appendChild(b); }
+    btn('Try again', function () { location.replace(location.pathname + '?r=' + Date.now()); });
+    btn('Copy details', function () { (navigator.clipboard ? navigator.clipboard.writeText(details) : Promise.reject()).then(function () { alert('Copied'); }, function () { alert('Select the grey text and copy it.'); }); });
+    btn('Start fresh', function () { if (confirm('Clear 字村 saved in this browser and start again? Progress saved here is lost.')) { try { localStorage.removeItem('zicun.v1'); } catch (e) {} location.replace(location.pathname + '?r=' + Date.now()); } });
+    box.appendChild(row);
+    app.appendChild(box);
+  };
+  setTimeout(function () { var p = document.querySelector('#app .starting'); if (p) window.zicunTrouble(); }, 8000);
+})();
+</script>
 <script src="vendor/hanzi-writer.min.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>

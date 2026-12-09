@@ -225,7 +225,8 @@ function grownups() {
 // ---------------------------------------------------------------- start
 applyTheme();
 setInterval(() => { if (me()?.support.mode === 'auto') { applyTheme(); updateBar(); } }, 60000);
+window.zicunStarted = true;
 loadContent().then(() => (me() ? start() : welcome())).catch((e) => {
   console.error(e);
-  screen(h('p.center', 'The app could not load its content. Start it with start-test.command.'));
+  window.zicunTrouble?.(e);      // index.html: shows what went wrong and a way on
 });

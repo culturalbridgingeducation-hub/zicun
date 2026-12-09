@@ -239,8 +239,15 @@ export function writeChar(d, char, { level = 1, mode = 'practice', prompt } = {}
     const actions = h('div.actions');
     const done = (res) => resolve({ ...res, ms: Math.round(performance.now() - started) });
     let writer = null;
-    actions.append(h('button.btn.ghost', { onclick: () => { writer?.cancelQuiz(); done({ correct: false, unknown: true, mistakes: 99, picked: null }); } },
+    // Erase: take back the last stroke, or clear the character and start it again. Strokes already written stay
+    // on the page when the quiz restarts from a later stroke.
+    let written = 0, mistakes = 0, finished = false, ready = false;
+    const eraseOne = h('button.btn.ghost.round', { 'aria-label': '擦掉一笔 Erase the last stroke', title: '擦掉一笔 Erase the last stroke', onclick: () => restart(written - 1) }, icon('undo'));
+    const eraseAll = h('button.btn.ghost.round', { 'aria-label': '全部擦掉 Erase it all and start again', title: '全部擦掉 Erase it all', onclick: () => restart(0) }, icon('erase'));
+    const sync = () => { eraseOne.disabled = eraseAll.disabled = finished || !ready || written === 0; };
+    actions.append(eraseOne, eraseAll, h('button.btn.ghost', { onclick: () => { finished = true; writer?.cancelQuiz(); done({ correct: false, unknown: true, mistakes: 99, picked: null }); } },
       mode === 'exam' ? idk() : ui('先|xiān 跳过|tiào_guò', 'Skip for now')));
+    sync();
     d.pic.replaceChildren(target);
     d.talk.replaceChildren(prompt || h('div'), verdict, actions);
     const size = Math.round(target.getBoundingClientRect().width) || 300;
@@ -251,19 +258,29 @@ export function writeChar(d, char, { level = 1, mode = 'practice', prompt } = {}
       charDataLoader: (c, ok, bad) => { strokes(c).then(ok, bad); },
     });
     let strokeCount = 0;
-    const quiz = () => writer.quiz({
+    const quiz = (from = 0) => { written = from; ready = true; sync(); writer.quiz({
+      quizStartStrokeNum: from,
       showHintAfterMisses: mode === 'exam' ? false : level === 1 ? 1 : level === 2 ? 2 : 3,
-      onCorrectStroke: () => sfx('tap'),
-      onComplete: ({ totalMistakes }) => {
+      onMistake: () => { mistakes += 1; },
+      onCorrectStroke: ({ strokeNum }) => { written = strokeNum + 1; sync(); sfx('tap'); },
+      onComplete: () => {
+        finished = true; sync();
+        // mistakes are counted across erasing, so starting again does not wipe them out
         const allowed = Math.max(2, Math.round((strokeCount || 8) * 0.25));
-        const correct = totalMistakes <= allowed;
-        if (mode === 'exam') { setTimeout(() => done({ correct, unknown: false, mistakes: totalMistakes }), 600); return; }
+        const correct = mistakes <= allowed;
+        if (mode === 'exam') { setTimeout(() => done({ correct, unknown: false, mistakes }), 600); return; }
         sfx(correct ? 'right' : 'tap');
         prompt?.react?.(true);
         verdict.textContent = correct ? '写得真好！' : '写完了！多练几次就更好了。';
-        setTimeout(() => done({ correct, unknown: false, mistakes: totalMistakes }), 1200);
+        setTimeout(() => done({ correct, unknown: false, mistakes }), 1200);
       },
-    });
+    }); };
+    function restart(from) {
+      if (finished || !ready) return;
+      writer.cancelQuiz();
+      sfx('tap');
+      quiz(Math.max(0, from));
+    }
     strokes(char).then((dd) => {
       strokeCount = dd.strokes.length;
       if (level === 1 && mode !== 'exam') writer.animateCharacter({ onComplete: () => { writer.hideCharacter(); setTimeout(quiz, 300); } });
