@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="对着月亮，慢慢念一首诗"><style>
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.droop{transform-box:fill-box;transform-origin:50% 100%;animation:droop 4s ease-in-out infinite}
+@keyframes droop{0%,100%{transform:rotate(0deg)}50%{transform:rotate(4deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.thump{transform-box:fill-box;transform-origin:center;animation:thump .7s ease-in-out infinite}
+@keyframes thump{0%,100%{transform:scale(1)}30%{transform:scale(1.16)}}
+.drift{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(14px)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.08)}}
+.flutter{transform-box:fill-box;transform-origin:center;animation:flutter .5s ease-in-out infinite alternate}
+@keyframes flutter{to{transform:scaleX(.55)}}
+.buzz{transform-box:fill-box;transform-origin:center;animation:flutter .12s linear infinite alternate}
+.wander{animation:wander 5s ease-in-out infinite}
+@keyframes wander{25%{transform:translate(10px,-8px)}50%{transform:translate(-4px,-14px)}75%{transform:translate(-12px,-4px)}}
+.rise{animation:rise 2.8s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+.fall{animation:fall 3.5s ease-in infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(30px,70px) rotate(80deg);opacity:0}}
+.ring{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.twinkle{animation:ring 2.6s ease-in-out infinite}
+.wag{transform-box:fill-box;transform-origin:100% 100%;animation:sway .5s ease-in-out infinite}
+.roll{animation:roll 3.6s ease-in-out infinite}
+@keyframes roll{50%{transform:translateX(16px)}}
+.tugup{animation:tugup 2.4s ease-in-out infinite}
+@keyframes tugup{50%{transform:translateY(-6px)}}
+.tugdown{animation:tugdown 2.4s ease-in-out infinite}
+@keyframes tugdown{50%{transform:translateY(6px)}}
+.hop{animation:hop 2.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-10px)}}
+.dig{transform-box:fill-box;transform-origin:0% 0%;animation:dig 1s ease-in-out infinite}
+@keyframes dig{50%{transform:rotate(12deg)}}
+.sniff{animation:sniff 1.2s ease-in-out infinite}
+@keyframes sniff{50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs>
+<linearGradient id="gDawn-gm7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ea"/><stop offset=".55" stop-color="#fbe3b8"/><stop offset="1" stop-color="#f7b98a"/></linearGradient>
+<linearGradient id="gDusk-gm7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d86b3"/><stop offset=".6" stop-color="#f1b48a"/><stop offset="1" stop-color="#f6d3a0"/></linearGradient>
+<linearGradient id="gNight-gm7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2644"/><stop offset="1" stop-color="#3b4a78"/></linearGradient>
+</defs><clipPath id="frame-gm7"><rect width="400" height="300" rx="14"/></clipPath><g clip-path="url(#frame-gm7)"><rect x="0" y="0" width="400" height="300" fill="url(#gNight-gm7)" /><circle cx="312" cy="62" r="30" fill="#fbeeb5" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="303" cy="56" r="5.3999999999999995" fill="#eedd9a"/><circle cx="319.5" cy="71" r="3.5999999999999996" fill="#eedd9a"/><path class="twinkle" style="animation-delay:0s" d="M60,36 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path class="twinkle" style="animation-delay:-0.7s" d="M140,66 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path class="twinkle" style="animation-delay:-1.4s" d="M220,30 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path class="twinkle" style="animation-delay:-2.0999999999999996s" d="M370,126 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path class="twinkle" style="animation-delay:-2.8s" d="M250,106 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path d="M0,226 H400 V300 H0Z" fill="#3f5f8f"/><path class="bob" style="animation-delay:0s" d="M20,240 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#fffdf8" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><path class="bob" style="animation-delay:-1s" d="M57,262 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#fffdf8" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><path class="bob" style="animation-delay:-2s" d="M94,284 q12,-7 24,0 t24,0 t24,0" fill="none" stroke="#fffdf8" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><path d="M0,226 H400" fill="none" stroke="#4f97b5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M286,246 h52 M298,262 h30" fill="none" stroke="#fbeeb5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="bob"/><path d="M-10,300 V206 Q120,190 226,246 L206,300Z" fill="#4f7d3a" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M30,206 v-50 M44,208 v-34 M18,208 v-30" fill="none" stroke="#6c8f4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(112,226) scale(1.35,1.35)"><path d="M0,-26 L-5,-13 L-6,0" fill="none" stroke="#2b2a28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-26 L-5,-13 L-6,0" fill="none" stroke="#4a5a78" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-26 L5,-13 L6,0" fill="none" stroke="#2b2a28" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-26 L5,-13 L6,0" fill="none" stroke="#4a5a78" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-48 L-13,-30" fill="none" stroke="#2b2a28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-48 L-13,-30" fill="none" stroke="#f3c9a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-50 L0,-26" fill="none" stroke="#2b2a28" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-50 L0,-26" fill="none" stroke="#ebe4d2" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M-13,-30 L-17,-1 H17 L13,-30Z" fill="#ebe4d2" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M0,-48 L26,-50" fill="none" stroke="#2b2a28" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M0,-48 L26,-50" fill="none" stroke="#f3c9a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-66" r="12" fill="#f3c9a0" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-12,-67 a12,12 0 0 1 24,0 q-4,-8 -13,-6 q-7,0 -11,6z" fill="#2b2a28" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-1" cy="-65" r="1.6" fill="#2b2a28"/><circle cx="7" cy="-65" r="1.6" fill="#2b2a28"/><ellipse cx="3" cy="-59" rx="2.6" ry="3" fill="#8a6038" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M138,134 Q190,96 250,112" fill="none" stroke="#d9822b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/><g class="bob"><text x="170" y="122" font-size="20" fill="#fbeeb5" text-anchor="middle" font-family="'Kaiti SC','STKaiti','KaiTi',serif" >诗</text><text x="208" y="100" font-size="20" fill="#fbeeb5" text-anchor="middle" font-family="'Kaiti SC','STKaiti','KaiTi',serif" >月</text><text x="246" y="110" font-size="20" fill="#fbeeb5" text-anchor="middle" font-family="'Kaiti SC','STKaiti','KaiTi',serif" >江</text></g></g></svg>

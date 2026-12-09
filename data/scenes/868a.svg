@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="在手上留下红红的包"><style>
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.droop{transform-box:fill-box;transform-origin:50% 100%;animation:droop 4s ease-in-out infinite}
+@keyframes droop{0%,100%{transform:rotate(0deg)}50%{transform:rotate(4deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.thump{transform-box:fill-box;transform-origin:center;animation:thump .7s ease-in-out infinite}
+@keyframes thump{0%,100%{transform:scale(1)}30%{transform:scale(1.16)}}
+.drift{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(14px)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.08)}}
+.flutter{transform-box:fill-box;transform-origin:center;animation:flutter .5s ease-in-out infinite alternate}
+@keyframes flutter{to{transform:scaleX(.55)}}
+.buzz{transform-box:fill-box;transform-origin:center;animation:flutter .12s linear infinite alternate}
+.wander{animation:wander 5s ease-in-out infinite}
+@keyframes wander{25%{transform:translate(10px,-8px)}50%{transform:translate(-4px,-14px)}75%{transform:translate(-12px,-4px)}}
+.rise{animation:rise 2.8s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+.fall{animation:fall 3.5s ease-in infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(30px,70px) rotate(80deg);opacity:0}}
+.ring{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.twinkle{animation:ring 2.6s ease-in-out infinite}
+.wag{transform-box:fill-box;transform-origin:100% 100%;animation:sway .5s ease-in-out infinite}
+.roll{animation:roll 3.6s ease-in-out infinite}
+@keyframes roll{50%{transform:translateX(16px)}}
+.tugup{animation:tugup 2.4s ease-in-out infinite}
+@keyframes tugup{50%{transform:translateY(-6px)}}
+.tugdown{animation:tugdown 2.4s ease-in-out infinite}
+@keyframes tugdown{50%{transform:translateY(6px)}}
+.hop{animation:hop 2.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-10px)}}
+.dig{transform-box:fill-box;transform-origin:0% 0%;animation:dig 1s ease-in-out infinite}
+@keyframes dig{50%{transform:rotate(12deg)}}
+.sniff{animation:sniff 1.2s ease-in-out infinite}
+@keyframes sniff{50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs>
+<linearGradient id="gDawn-qkq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ea"/><stop offset=".55" stop-color="#fbe3b8"/><stop offset="1" stop-color="#f7b98a"/></linearGradient>
+<linearGradient id="gDusk-qkq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d86b3"/><stop offset=".6" stop-color="#f1b48a"/><stop offset="1" stop-color="#f6d3a0"/></linearGradient>
+<linearGradient id="gNight-qkq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2644"/><stop offset="1" stop-color="#3b4a78"/></linearGradient>
+</defs><clipPath id="frame-qkq"><rect width="400" height="300" rx="14"/></clipPath><g clip-path="url(#frame-qkq)"><rect x="0" y="0" width="400" height="300" fill="url(#gNight-qkq)" /><circle cx="60" cy="54" r="22" fill="#fbeeb5" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="53.4" cy="49.6" r="3.96" fill="#eedd9a"/><circle cx="65.5" cy="60.6" r="2.6399999999999997" fill="#eedd9a"/><path class="twinkle" style="animation-delay:0s" d="M140,36 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path class="twinkle" style="animation-delay:-0.7s" d="M220,66 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path class="twinkle" style="animation-delay:-1.4s" d="M330,32 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path class="twinkle" style="animation-delay:-2.0999999999999996s" d="M370,106 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path class="twinkle" style="animation-delay:-2.8s" d="M280,116 l1.2,2.8 l2.8,1.2 l-2.8,1.2 l-1.2,2.8 l-1.2,-2.8 l-2.8,-1.2 l2.8,-1.2z" fill="#fbeeb5"/><path d="M-20,270 L262,212" fill="none" stroke="#2b2a28" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" /><path d="M-20,270 L262,212" fill="none" stroke="#f3c9a0" stroke-width="60" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="292" cy="204" rx="38" ry="30" fill="#f3c9a0" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M312,186 l26,-10 M320,200 l28,-2 M316,214 l26,8" fill="none" stroke="#2b2a28" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d="M312,186 l26,-10 M320,200 l28,-2 M316,214 l26,8" fill="none" stroke="#f3c9a0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><circle cx="150" cy="232" r="12" fill="#e77e6c" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><circle class="pulse" cx="150" cy="232" r="20" fill="none" stroke="#c8553d" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M158,216 Q190,160 226,128" fill="none" stroke="#fbeeb5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/><g transform="translate(236,116) scale(1)"><g class="wander"><g transform="translate(0,0) scale(2.2)"><g class="buzz"><ellipse cx="-6" cy="-8" rx="9" ry="4.5" fill="#e8f1f5" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85" transform="rotate(-25 -6 -8)"/><ellipse cx="6" cy="-8" rx="9" ry="4.5" fill="#e8f1f5" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".85" transform="rotate(25 6 -8)"/></g><ellipse cx="0" cy="2" rx="3.5" ry="9" fill="#6b7280" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><circle cx="0" cy="-8" r="3.5" fill="#4b5563" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M0,-11 v-9" fill="none" stroke="#2b2a28" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M-3,2 l-9,7 M3,2 l9,7 M-3,-2 l-10,-2 M3,-2 l10,-2" fill="none" stroke="#2b2a28" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" /></g></g></g><text x="300" y="86" font-size="20" fill="#fbeeb5" text-anchor="middle" font-family="'Kaiti SC','STKaiti','KaiTi',serif" >嗡 嗡</text></g></svg>

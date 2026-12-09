@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="手拿的地方叫柄"><style>
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.droop{transform-box:fill-box;transform-origin:50% 100%;animation:droop 4s ease-in-out infinite}
+@keyframes droop{0%,100%{transform:rotate(0deg)}50%{transform:rotate(4deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.thump{transform-box:fill-box;transform-origin:center;animation:thump .7s ease-in-out infinite}
+@keyframes thump{0%,100%{transform:scale(1)}30%{transform:scale(1.16)}}
+.drift{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(14px)}}
+.float{animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.92,1.08)}}
+.flutter{transform-box:fill-box;transform-origin:center;animation:flutter .5s ease-in-out infinite alternate}
+@keyframes flutter{to{transform:scaleX(.55)}}
+.buzz{transform-box:fill-box;transform-origin:center;animation:flutter .12s linear infinite alternate}
+.wander{animation:wander 5s ease-in-out infinite}
+@keyframes wander{25%{transform:translate(10px,-8px)}50%{transform:translate(-4px,-14px)}75%{transform:translate(-12px,-4px)}}
+.rise{animation:rise 2.8s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+.fall{animation:fall 3.5s ease-in infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(30px,70px) rotate(80deg);opacity:0}}
+.ring{animation:ring 1.4s ease-out infinite}
+@keyframes ring{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+.twinkle{animation:ring 2.6s ease-in-out infinite}
+.wag{transform-box:fill-box;transform-origin:100% 100%;animation:sway .5s ease-in-out infinite}
+.roll{animation:roll 3.6s ease-in-out infinite}
+@keyframes roll{50%{transform:translateX(16px)}}
+.tugup{animation:tugup 2.4s ease-in-out infinite}
+@keyframes tugup{50%{transform:translateY(-6px)}}
+.tugdown{animation:tugdown 2.4s ease-in-out infinite}
+@keyframes tugdown{50%{transform:translateY(6px)}}
+.hop{animation:hop 2.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-10px)}}
+.dig{transform-box:fill-box;transform-origin:0% 0%;animation:dig 1s ease-in-out infinite}
+@keyframes dig{50%{transform:rotate(12deg)}}
+.sniff{animation:sniff 1.2s ease-in-out infinite}
+@keyframes sniff{50%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs>
+<linearGradient id="gDawn-khw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd9ea"/><stop offset=".55" stop-color="#fbe3b8"/><stop offset="1" stop-color="#f7b98a"/></linearGradient>
+<linearGradient id="gDusk-khw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d86b3"/><stop offset=".6" stop-color="#f1b48a"/><stop offset="1" stop-color="#f6d3a0"/></linearGradient>
+<linearGradient id="gNight-khw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2644"/><stop offset="1" stop-color="#3b4a78"/></linearGradient>
+</defs><clipPath id="frame-khw"><rect width="400" height="300" rx="14"/></clipPath><g clip-path="url(#frame-khw)"><rect x="0" y="0" width="400" height="300" fill="#fbf5e6" /><g class="pulse"><path d="M62,236 L128,96" fill="none" stroke="#2b2a28" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" /><path d="M62,236 L128,96" fill="none" stroke="#a9713d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M112,92 l44,-24 q20,30 -4,58 l-44,-12z" fill="#a9aeb3" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="206" cy="70" rx="26" ry="16" fill="#a9aeb3" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><g class="pulse"><path d="M212,84 L232,226" fill="none" stroke="#2b2a28" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d="M212,84 L232,226" fill="none" stroke="#a9713d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M296,50 l24,8 l-32,96 l-16,-6z" fill="#dfe3e6" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><g class="pulse"><path d="M278,158 L262,230" fill="none" stroke="#2b2a28" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" /><path d="M278,158 L262,230" fill="none" stroke="#a9713d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(338,214) rotate(-62) scale(1.8)"><path d="M0,0 Q14,-12 30,0 Q14,12 0,0Z" fill="#8fb85c" stroke="#2b2a28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /><path d="M2,0 H26" fill="none" stroke="#4f7d3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g><g class="pulse"><path d="M338,216 L330,262" fill="none" stroke="#2b2a28" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><path d="M338,216 L330,262" fill="none" stroke="#a9713d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M40,262 H370" fill="none" stroke="#2a7f7b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 8"/></g></svg>
