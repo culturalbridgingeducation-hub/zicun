@@ -5,6 +5,9 @@ import { h, C, $, ui, icon, line, textOf, gbox, scene, radicalPicture, file, hus
 import { lesson, review, decodeRadical } from './lesson.js';
 import { exam } from './exam.js';
 import { opening } from './story.js';
+import { sayIt, canSpeak } from './speech.js';
+import { frame } from './activities.js';
+import { tonesOf } from './pitch.js';
 
 const app = () => $('#app');
 const button = (label, onclick, cls = '') => h(`button.btn${cls}`, { onclick: () => { sfx('tap'); onclick(); } }, label);
@@ -119,7 +122,11 @@ function exhibit(c) {
       h('div.row', { style: 'justify-content:flex-start;gap:1rem' }, gbox(c, { colored: true }), h('div', h('div', { style: 'font-size:1.8rem' }, data.pinyin), h('div.en', data.meaningEn))),
       data.story.lines.map((l, i) => h('div.row', { style: 'flex-wrap:nowrap;justify-content:flex-start;align-items:flex-end' },
         h('button.btn.ghost.round', { 'aria-label': '听 Listen', onclick: () => { say(textOf(l)); picture.beat(Math.min(i + 1, picture.beats)); } }, icon('sound')), line(l, { size: 'small' }))),
-      h('div.actions', button(ui('回|huí 博物馆|bó_wù_guǎn', 'Back to the museum'), museum, '.ghost')))));
+      h('div.actions', canSpeak() ? button(h('span', icon('mic'), ui('说|shuō 一|yi 说|shuō', 'Say it')), async () => {
+        setBar({ title: '博物馆', sub: `${c} ${data.pinyin} · 说一说 say it` });
+        await sayIt(frame(), c, { maxTries: 5 });
+        exhibit(c);
+      }) : null, button(ui('回|huí 博物馆|bó_wù_guǎn', 'Back to the museum'), museum, '.ghost')))));
 }
 
 // ---------------------------------------------------------------- settings
@@ -135,6 +142,7 @@ function settings() {
       seg('English', 'english', [[true, '开 on'], [false, '关 off']]),
       seg('声音 Sound', 'sound', [[true, '开 on'], [false, '关 off']]),
       seg('白天 / 夜晚 Day / night', 'mode', [['auto', '自动 auto'], ['day', '白天 day'], ['night', '夜晚 night']]),
+      seg('说话练习 Speaking practice', 'speak', [[true, '开 on'], [false, '关 off']]),
       seg('字的大小 Text size', 'size', [['normal', '标准 normal'], ['big', '大 big']]),
       h('div.field', h('span.label', '笔记本的颜色 Notebook colour'), h('div.swatches', Object.entries(ACCENTS).map(([k, a]) => h(`button.swatch${p.explorer.accent === k ? '.on' : ''}`, {
         'aria-label': a.en, style: `background:${a[document.body.dataset.mode]}`, onclick: () => { p.explorer.accent = k; save(); applyTheme(); settings(); },
@@ -151,6 +159,20 @@ function gate() {
   setBar({ title: '大人区', sub: 'grown-ups' });
   screen(h('div.card.center', { style: 'max-width:28rem;margin:2rem auto' }, h('h2', '大人区 · Grown-ups'), h('p', `${a} + ${b} = ?`), input,
     h('div.row', { style: 'margin-top:1rem' }, button('OK', () => (Number(input.value) === a + b ? grownups() : popup('Not quite'))), button('Back', () => village(), '.ghost'))));
+}
+
+/** The tone check: stars for each character said (first try and best), and how each of the four tones is going. */
+function speaking(p) {
+  const tried = Object.entries(p.speech || {}).filter(([t]) => C.chars[t]);
+  if (!tried.length) return h('div.card', h('h3', 'Speaking (tone check)'), h('p', p.support.speak === false ? 'Speaking practice is switched off in settings.' : 'No speaking yet. The 说 step comes after writing in each lesson; it needs the microphone and an https address.'));
+  const byTone = {};
+  for (const [t, s] of tried) { const tone = tonesOf(C.chars[t].pinyin)[0]; (byTone[tone] ||= []).push(s.first); }
+  const avg = (v) => (v.reduce((a, b) => a + b, 0) / v.length).toFixed(1);
+  return h('div.card', h('h3', 'Speaking (tone check)'),
+    h('p', `First try, average stars out of 3, by tone: ` + [1, 2, 3, 4].map((t) => `tone ${t}: ${byTone[t] ? `${avg(byTone[t])} (${byTone[t].length})` : '–'}`).join(' · ')),
+    h('p.muted', 'Stars say which of the four tones the pitch of the voice sounded like (copying the model recording also counts as right). Tones only: consonants and vowels are not checked. Everything is worked out on this device; the sound is never saved or sent anywhere, only the stars are kept.'),
+    h('div', { style: 'overflow-x:auto' }, h('table', h('tr', h('th', '字'), h('th', 'first'), h('th', 'best'), h('th', 'tries')),
+      tried.map(([t, s]) => h('tr', h('td', t), h(`td.b${s.first}`, '★'.repeat(s.first)), h(`td.b${s.best}`, '★'.repeat(s.best)), h('td', String(s.tries)))))));
 }
 
 function grownups() {
@@ -187,6 +209,7 @@ function grownups() {
     h('div.card', h('h3', 'Each character (0 = new, 3 or more = solid)'),
       h('div', { style: 'overflow-x:auto' }, h('table', h('tr', h('th', '字'), FACETS.map((f) => h('th', FACET_ZH[f]))),
         met.map((c) => h('tr', h('td', c), FACETS.map((f) => { const m = mem(c, f); return h(`td${m ? '.b' + m.box : ''}`, m ? String(m.box) : '–'); })))))),
+    speaking(p),
     confusions.length ? h('div.card', h('h3', 'Mixed up'), h('p', confusions.slice(0, 12).map((x) => `${x.c}→${x.other} ×${x.n}`).join('   '))) : null,
     h('div.card', h('h3', 'Test notes'), h('p', 'After a try-out, save the record and put the file in the project folder. It lists every answer and how long it took.'),
       h('div.row', button('Save the record (backup)', download), h('label', 'Restore: ', upload)),

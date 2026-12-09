@@ -1,16 +1,17 @@
-// A lesson is a dig: 发现 find → 解读 decode → 故事 story → 拼 rebuild → 写 write → 用 use, then the character goes home.
+// A lesson is a dig: 发现 find → 解读 decode → 故事 story → 拼 rebuild → 写 write → 说 say → 用 use, then the character goes home.
 // Also: the review round, and the radical's story on its own (from a district).
 import { h, $, C, icon, say, sfx, hush, line, ui, guide, gbox, scene, textOf, originDef, answer, confused, addDrops, playedToday, me, save, log,
   dueItems, districtOf, setBar, villageColour, villagePicture, FACET_ZH, shuffle, COLORS, partColor, radicalPicture } from './core.js';
 import { createOriginPlayer } from '../vendor/origin-player.js';
+import { sayIt, canSpeak } from './speech.js';
 import { frame, hearPick, pickPicture, pickPinyin, fillGap, buildParts, writeChar, orderSentence } from './activities.js';
 
-const STEPS = [['发现', 'find'], ['解读', 'decode'], ['故事', 'story'], ['拼', 'rebuild'], ['写', 'write'], ['用', 'use']];
+const STEPS = [['发现', 'find'], ['解读', 'decode'], ['故事', 'story'], ['拼', 'rebuild'], ['写', 'write'], ['说', 'say'], ['用', 'use']];
 const NS = 'http://www.w3.org/2000/svg';
 const TOOL = { brush: '毛笔', lens: '放大镜', trowel: '小铲子' };
 
 function steps(at) {
-  return h('div.steps', { 'aria-label': `第 ${at + 1} 步，共 6 步` }, STEPS.map(([zh, en], i) => h(`span${i < at ? '.done' : i === at ? '.on' : ''}`, { title: en }, zh)));
+  return h('div.steps', { 'aria-label': `第 ${at + 1} 步，共 ${STEPS.length} 步` }, STEPS.map(([zh, en], i) => h(`span${i < at ? '.done' : i === at ? '.on' : ''}`, { title: en }, zh)));
 }
 function digBar(char, at) {
   const [zh, , en] = districtOf(C.chars[char].radicalId);
@@ -231,15 +232,22 @@ async function write(char) {
   }
 }
 
-async function use(char) {
+async function speak(char) {
+  if (!canSpeak()) return;
   digBar(char, 5);
+  const r = await sayIt(frame(), char);
+  if (r.tries) addDrops(1);
+}
+
+async function use(char) {
+  digBar(char, 6);
   const gap = await fillGap(frame(), char, 'practice', { which: 0 });
   answer(char, 'use', gap.correct, { ms: gap.ms });
   if (!gap.correct && gap.picked) confused(char, gap.picked);
-  digBar(char, 5);
+  digBar(char, 6);
   const sound = await hearPick(frame(), char, 'practice');
   answer(char, 'sound', sound.correct, { ms: sound.ms });
-  digBar(char, 5);
+  digBar(char, 6);
   await orderSentence(frame(), char);
   addDrops(2);
 }
@@ -273,6 +281,7 @@ export async function lesson(char) {
   await story(char);
   await rebuild(char);
   await write(char);
+  await speak(char);
   await use(char);
   me().met[char] = me().met[char] || new Date().toISOString();
   me().seconds += Math.round((Date.now() - started) / 1000);

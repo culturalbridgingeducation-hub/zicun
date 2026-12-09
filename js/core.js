@@ -37,6 +37,8 @@ export function icon(name) {
     brush: '<path d="M14 4l6 6-8.5 8.5a3 3 0 0 1-2 .9L6 20l.6-3.5a3 3 0 0 1 .9-2z"/><path d="M12 6l6 6"/>',
     lens: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/>',
     trowel: '<path d="M5 19l4.5-4.5"/><path d="M9 11l4 4 7-7-1-4-4-1z"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+    play: '<path d="M7 4.5v15l12-7.5z"/>',
     museum: '<path d="M3 9l9-5 9 5"/><path d="M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>',
   };
   const svg = document.createElementNS(NS, 'svg');
@@ -97,7 +99,7 @@ let db = { profiles: {}, current: null };
 try { db = JSON.parse(localStorage.getItem(KEY)) || db; } catch { /* a broken save starts fresh */ }
 // older saves: fill in what the new version expects
 for (const p of Object.values(db.profiles)) {
-  p.support = { pinyin: 'new', english: false, sound: true, newPerSession: 2, mode: 'auto', size: 'normal', ...p.support };
+  p.support = { pinyin: 'new', english: false, sound: true, newPerSession: 2, mode: 'auto', size: 'normal', speak: true, ...p.support };
   p.explorer = { tool: 'brush', accent: 'seal', ...p.explorer };
   p.seen = p.seen || { opening: !!p.placement };
 }
@@ -114,7 +116,7 @@ export function newProfile(nickname, explorer = {}) {
   db.profiles[id] = {
     id, nickname, createdAt: today(), placement: null,
     explorer: { tool: 'brush', accent: 'seal', ...explorer },
-    support: { pinyin: 'new', english: false, sound: true, newPerSession: 2, mode: 'auto', size: 'normal' },
+    support: { pinyin: 'new', english: false, sound: true, newPerSession: 2, mode: 'auto', size: 'normal', speak: true },
     memory: {}, met: {}, radicals: {}, drops: 0, days: [], confusions: {}, habits: { pinyinPeeks: 0, englishPeeks: 0, audioReplays: 0 },
     seconds: 0, log: [], seen: { opening: true },
   };
@@ -272,6 +274,8 @@ const unlock = () => {
 };
 document.addEventListener('pointerdown', unlock, { once: true, capture: true });
 let speaking = null;
+/** The page's one AudioContext (iPad Safari allows only a few). */
+export const audioCtx = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); return ac; };
 export function hush() {
   window.speechSynthesis?.cancel();
   voiceEl.pause();

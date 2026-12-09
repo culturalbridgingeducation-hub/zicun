@@ -245,3 +245,30 @@ table{border-collapse:collapse;width:100%;font-size:.9rem}
 td,th{border-bottom:1px solid var(--line);padding:.3rem .4rem;text-align:center}
 td.b0{background:#f6e0da;color:#2b2a28}td.b1,td.b2{background:#fbeecb;color:#2b2a28}td.b3,td.b4,td.b5{background:#e5f0de;color:#2b2a28}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 说 say it: the tone lines */
+.say-pic{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1rem;background:var(--pic-bg)}
+.say-word{display:flex;align-items:center;gap:1rem}
+.say-word .gbox{width:min(8rem,22vw,16dvh)}
+.say-text{font-family:var(--kai);font-size:2.4rem}
+.say-py{font-size:2rem;font-weight:800;color:var(--ink)}
+.pitch-box{position:relative;width:100%;max-width:36rem;flex:1 1 0;min-height:7rem;max-height:16rem;background:var(--card);border:2px solid var(--line);border-radius:1rem;overflow:hidden}
+svg.pitch{position:absolute;inset:0;width:100%;height:100%}
+svg.pitch .grid{stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 6}
+.pitch-box .axis{position:absolute;left:.6rem;font:800 .75rem var(--ui);color:var(--muted)}
+.pitch-box .hi{top:.4rem}.pitch-box .lo{bottom:.4rem}
+svg.pitch .model{fill:none;stroke:var(--muted);stroke-opacity:.55;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+svg.pitch .you{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.say-key{display:flex;gap:1.2rem;font-weight:800;font-size:.9rem;color:var(--muted)}
+.say-key span::before{content:'';display:inline-block;width:1.6rem;height:.45rem;border-radius:.3rem;margin-right:.4rem;vertical-align:middle}
+.say-key .k-model::before{background:var(--muted);opacity:.55}
+.say-key .k-you::before{background:var(--accent)}
+.btn.mic{background:var(--accent);color:var(--on-accent)}
+.btn.mic.ghost{background:var(--card);color:var(--ink)}
+.btn.mic.listening{animation:listen 1s ease-in-out infinite;box-shadow:0 0 0 .5rem color-mix(in srgb,var(--accent) 30%,transparent)}
+@keyframes listen{50%{box-shadow:0 0 0 1rem color-mix(in srgb,var(--accent) 12%,transparent)}}
+.meter{height:.7rem;border-radius:.4rem;background:var(--line);overflow:hidden;margin:.6rem 0}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .08s linear}
+.stars{font-size:2.4rem;letter-spacing:.3rem;color:var(--line);margin:.4rem 0}
+.stars .on{color:#e0a82e;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.say-hint{border-left:6px solid var(--accent);padding:.3rem .8rem;margin:.4rem 0}
+@media (prefers-reduced-motion:reduce){.btn.mic.listening{animation:none}}
